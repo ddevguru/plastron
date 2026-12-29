@@ -1,0 +1,489 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Styles for when scroll scenes are running (see components/motion/scene.tsx) */
+@custom-variant cine {
+  @media (min-height: 600px) {
+    html.motion-on & {
+      @slot;
+    }
+  }
+}
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: oklch(0.985 0 0);
+  --primary-foreground: oklch(0.205 0 0);
+  --secondary: oklch(0.269 0 0);
+  --secondary-foreground: oklch(0.985 0 0);
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: oklch(0.269 0 0);
+  --accent-foreground: oklch(0.985 0 0);
+  --destructive: oklch(0.396 0.141 25.723);
+  --destructive-foreground: oklch(0.637 0.237 25.331);
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: oklch(0.439 0 0);
+  --chart-1: oklch(0.488 0.243 264.376);
+  --chart-2: oklch(0.696 0.17 162.48);
+  --chart-3: oklch(0.769 0.188 70.08);
+  --chart-4: oklch(0.627 0.265 303.9);
+  --chart-5: oklch(0.645 0.246 16.439);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+}
+
+@keyframes fadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(32px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes blob {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+  }
+  33% {
+    transform: translate(30px, -50px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.9);
+  }
+}
+
+@keyframes slideIn {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: 26s linear infinite marquee;
+}
+
+.animate-fade-up {
+  animation: 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards fadeUp;
+}
+
+.animate-fade-in {
+  animation: 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards fade-in;
+}
+
+.animate-spin-slow {
+  animation: 6s linear infinite spin;
+}
+
+.animate-blob {
+  animation: 7s infinite blob;
+}
+
+.animate-slide-in {
+  animation: 0.5s cubic-bezier(0.22, 1, 0.36, 1) slideIn;
+}
+
+.animation-delay-2000 {
+  animation-delay: 2s;
+}
+
+.animation-delay-4000 {
+  animation-delay: 4s;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2.5 px-7 py-3.5 bg-gradient-to-r from-indigo-600 via-indigo-500 to-violet-600 text-white font-semibold text-base rounded-full border border-indigo-400/30 shadow-lg shadow-indigo-500/25 hover:scale-[1.03] hover:shadow-xl hover:shadow-indigo-500/35 active:scale-[0.99] transition-all duration-300 cursor-pointer;
+}
+
+.heading {
+  @apply flex items-center justify-center gap-3 text-center text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-white mb-6;
+}
+
+.heading span {
+  @apply text-amber-400;
+}
+
+.bg-grid-slate {
+  background-image: linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ==========================================================================
+   Cinematic motion layer (see components/motion/motion-provider.tsx)
+   Elements listed here are hidden only while the motion layer is booting.
+   Keep these selectors in sync with the provider's *_SEL constants.
+   ========================================================================== */
+html.motion-on main h1:not([data-motion-off], [data-scene] *),
+html.motion-on main h2:not([data-motion-off], [data-scene] *),
+html.motion-on main section p:not([data-motion-off], [data-scene] *),
+html.motion-on main img:not([data-motion-off], [data-scene] *),
+html.motion-on [data-reveal]:not([data-motion-off], [data-scene] *),
+html.motion-on [data-intro] {
+  opacity: 0;
+}
+
+.motion-word {
+  display: inline-block;
+}
+
+/* Gradient and hyphenated text stays inline so lines wrap exactly as they do at rest */
+.motion-word.motion-inline {
+  display: inline;
+}
+
+/* Tailwind's transition-transform would smooth GSAP's per-frame transforms and lag */
+main img[data-motion] {
+  transition-property: scale;
+}
+
+/* Cinematic route-change wipe */
+.motion-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  visibility: hidden;
+  color: #fff;
+}
+
+.motion-overlay-mark {
+  position: relative;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.25rem, 3vw, 2rem);
+  letter-spacing: -0.02em;
+  opacity: 0;
+}
+
+.motion-overlay-mark span {
+  background: linear-gradient(90deg, #a5b4fc, #c4b5fd, #fcd34d);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Cursor tilt on cards: own transitions, so the transform is not animated twice */
+[data-tilt] {
+  transition-property: box-shadow, translate, border-color, background-color, color;
+}
+
+[data-tilt] img {
+  transition: scale 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-tilt]:hover img {
+  scale: 1.05;
+}
+
+/* Horizontal showcase: a native scroll row by default, pinned by GSAP on desktop */
+[data-hscroll] {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+[data-hscroll-track] > * {
+  scroll-snap-align: start;
+}
+
+[data-hscroll].is-pinned {
+  overflow: visible;
+  scroll-snap-type: none;
+}
+
+/* Reduced motion: no looping or decorative movement, content visible at once */
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up,
+  .animate-fade-in,
+  .animate-slide-in,
+  .animate-marquee,
+  .animate-blob,
+  .animate-spin-slow {
+    animation: none !important;
+  }
+  [data-tilt] img {
+    transition: none;
+  }
+  .motion-overlay {
+    display: none;
+  }
+}
+
+/* ---------- Containers ----------
+   mat    a photo in a bright double frame
+   panel  a text container with a lit edge
+   Both have a -light version for white sections. */
+@layer components {
+.mat,
+.mat-light {
+  position: relative;
+  padding: 10px;
+  border-radius: 32px;
+}
+
+.mat {
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.05) 45%, rgba(165, 180, 252, 0.2));
+  box-shadow: 0 50px 90px -40px rgba(2, 3, 18, 0.9), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.mat-light {
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(160deg, #ffffff, #f5f6ff);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 40px 70px -40px rgba(49, 46, 129, 0.45);
+}
+
+.mat-in {
+  position: relative;
+  overflow: hidden;
+  border-radius: 23px;
+}
+
+.panel,
+.panel-light {
+  position: relative;
+  border-radius: 28px;
+}
+
+.panel {
+  background: linear-gradient(160deg, #262b6e, #151743 55%, #10123a);
+  box-shadow: 0 40px 70px -40px rgba(2, 3, 18, 0.95);
+}
+
+.panel-light {
+  background: linear-gradient(165deg, #ffffff, #f7f8ff);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 34px 60px -38px rgba(49, 46, 129, 0.4);
+}
+
+/* The lit edge: a one pixel gradient border */
+.panel::before,
+.panel-light::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(150deg, rgba(199, 210, 254, 0.75), rgba(255, 255, 255, 0.1) 40%, rgba(252, 211, 77, 0.45));
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+
+.panel-light::before {
+  background: linear-gradient(150deg, #c7d2fe, #e2e8f0 45%, #fde68a);
+}
+
+@media (max-width: 640px) {
+  .mat,
+  .mat-light {
+    padding: 7px;
+    border-radius: 26px;
+  }
+  .mat-in {
+    border-radius: 20px;
+  }
+}
+}
+
+/* ---------- Scenes ---------- */
+.scene,
+.scene-canvas {
+  position: relative;
+}
+
+.motion-char {
+  display: inline-block;
+}
+
+@media (min-height: 600px) {
+  html.motion-on .scene-pinned .scene-stage,
+  html.motion-on .scene-pinned .scene-canvas {
+    height: 100vh;
+  }
+
+  html.motion-on .scene-flow .scene-canvas {
+    min-height: 100vh;
+  }
+
+  html.motion-on .scene-canvas {
+    overflow: clip;
+  }
+
+  /* The next scene opens on top of this one while it is still pinned */
+  html.motion-on .scene.is-held {
+    margin-bottom: -100vh;
+  }
+}
+
+/* Route transition: a violet sheet leads, the brand sheet follows, then an iris opens */
+.motion-overlay {
+  --hole: 0px;
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+  mask-image: radial-gradient(circle at 50% 50%, transparent var(--hole), #000 calc(var(--hole) + 1px));
+}
+
+.motion-sheet {
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0% 100%, 100% 125%, 100% 125%, 0% 125%);
+}
+
+.motion-sheet-lead {
+  background: linear-gradient(120deg, #4f46e5, #7c3aed);
+}
+
+.motion-sheet-main {
+  background: linear-gradient(135deg, #080a22 0%, #0e1138 55%, #1a1b4d 100%);
+}
+
+[data-exit] {
+  scale: var(--exit, 1);
+}
