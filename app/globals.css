@@ -433,6 +433,165 @@ main img[data-motion] {
 }
 }
 
+/* ---------- Film (components/film) ---------- */
+.film-layer {
+  position: absolute;
+  inset: 0;
+  background: #05061a;
+}
+
+.film-aside {
+  position: absolute;
+  inset: 0;
+}
+@media (min-width: 1024px) {
+  .film-aside {
+    left: 20%;
+    width: 100%;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 34%);
+    mask-image: linear-gradient(to right, transparent, #000 34%);
+  }
+}
+
+/* Recordings of real websites and apps, in their device */
+.film-screen-web,
+.film-screen-phone {
+  position: absolute;
+  left: 50%;
+  top: max(20%, 12.75rem);
+  width: min(92vw, 58svh);
+  translate: -50% 0;
+}
+.film-screen-phone {
+  top: max(17.5%, 12.75rem);
+  width: min(44vw, 17svh);
+}
+@media (min-width: 1024px) {
+  .film-screen-web {
+    left: auto;
+    right: 3%;
+    top: 47%;
+    width: min(55vw, 104svh);
+    translate: 0 -50%;
+  }
+  .film-screen-phone {
+    left: 72%;
+    top: 48%;
+    width: min(24vw, 37svh);
+    translate: -50% -50%;
+  }
+}
+
+/* A studio picture has its product on the right half, clear of the caption */
+.film-studio {
+  position: absolute;
+  inset: 0;
+}
+.film-studio img {
+  object-position: 72% 50%;
+}
+@media (max-width: 1023px) {
+  .film-studio {
+    inset: 6% 0 36%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 78%, transparent);
+    mask-image: linear-gradient(to bottom, transparent, #000 16%, #000 78%, transparent);
+  }
+}
+
+@media (max-width: 640px) {
+  .film-actions > * {
+    padding: 11px 13px;
+    font-size: 13px;
+  }
+}
+
+/* Everything inside a shot stands still while the film is paused */
+.film .film-push,
+.film .film-sweep,
+.film .film-scan,
+.film .film-flash,
+.film .film-grid,
+.film .film-finder,
+.film .film-stage,
+.film .film-pop,
+.film .film-type,
+.film .film-deal {
+  animation-play-state: paused;
+}
+
+.film[data-playing="true"] .film-shown :is(.film-push, .film-sweep, .film-scan, .film-flash, .film-grid, .film-finder, .film-stage, .film-pop, .film-type, .film-deal) {
+  animation-play-state: running;
+}
+
+.film-wipe-0 { animation: film-circle 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.film-wipe-1 { animation: film-slant 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.film-wipe-2 { animation: film-doors 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+.film-wipe-3 { animation: film-rise 0.9s cubic-bezier(0.7, 0, 0.2, 1) both; }
+
+@keyframes film-circle { from { clip-path: circle(0% at 65% 45%); } to { clip-path: circle(125% at 65% 45%); } }
+@keyframes film-slant { from { clip-path: polygon(130% 0, 130% 0, 130% 100%, 100% 100%); } to { clip-path: polygon(0 0, 130% 0, 130% 100%, -30% 100%); } }
+@keyframes film-doors { from { clip-path: inset(0 50%); } to { clip-path: inset(0); } }
+@keyframes film-rise { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
+
+.film-line { animation: film-line 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) 0.35s both; }
+.film-line:nth-child(2) { animation-delay: 0.45s; }
+.film-line:nth-child(3) { animation-delay: 0.6s; }
+@keyframes film-line { from { opacity: 0; transform: translateY(34px); } }
+
+.film-push { animation: film-push 9s linear both; }
+@keyframes film-push { from { transform: scale(1.02); } to { transform: scale(1.16) translateX(-1.5%); } }
+
+.film-sweep { animation: film-sweep 1.3s cubic-bezier(0.6, 0, 0.3, 1) both; }
+@keyframes film-sweep { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+
+.film-scan {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  width: 100%;
+  border-left: 3px solid #fcd34d;
+  box-shadow: -14px 0 50px 6px rgba(252, 211, 77, 0.55);
+  animation: film-scan 1.3s cubic-bezier(0.6, 0, 0.3, 1) both;
+}
+@keyframes film-scan { 0% { transform: translateX(0); opacity: 0; } 4% { opacity: 1; } 90% { opacity: 1; } 100% { transform: translateX(100%); opacity: 0; } }
+
+.film-flash { position: absolute; inset: 0; background: #fff; animation: film-flash 0.7s ease-out both; }
+@keyframes film-flash { 0%, 100% { opacity: 0; } 8% { opacity: 0.85; } }
+
+.film-grid {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(129, 140, 248, 0.35) 1px, transparent 1px), linear-gradient(90deg, rgba(129, 140, 248, 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  animation: film-out 1.2s linear 4s both;
+}
+.film-finder { animation: film-out 0.8s linear 5s both; }
+@keyframes film-out { to { opacity: 0; } }
+
+.film-stage { animation: film-stage 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes film-stage { from { opacity: 0; transform: translateX(40px); } }
+
+.film-pop { animation: film-pop 0.6s cubic-bezier(0.2, 1.2, 0.4, 1) both; }
+@keyframes film-pop { from { opacity: 0; transform: translateY(18%) scale(0.86); } }
+
+.film-type { transform-origin: 0 50%; animation: film-type 0.3s linear both; }
+@keyframes film-type { from { transform: scaleX(0); } }
+
+.film-deal { animation: film-deal 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes film-deal { from { opacity: 0; transform: perspective(1200px) translate3d(120px, 160px, -300px) rotateY(-40deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .film *,
+  .film-layer {
+    animation: none !important;
+  }
+  .film-scan,
+  .film-flash,
+  .film-grid {
+    display: none;
+  }
+}
+
 /* ---------- Scenes ---------- */
 .scene,
 .scene-canvas {

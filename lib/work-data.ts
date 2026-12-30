@@ -95,24 +95,4 @@ export const appStories: AppStory[] = [
     glow: "rgba(217,70,239,0.4)",
     wide: { page: "/work/saarthi.webp", label: "Saarthi guardian dashboard" },
   },
-  {
-    id: "naturale",
-    name: "Naturale",
-    type: "Shopping app",
-    problem: "Dry fruits and spices sell by weight, and most store apps only understand single items.",
-    build:
-      "Every product carries its own packs from 100g to 1kg, each with its own price and stock, in a calm app that lets the food do the talking.",
-    tags: ["Flutter app", "React admin", "Weight-based catalog"],
-    glow: "rgba(255,164,91,0.45)",
-    screens: {
-      background: "#f8e5d6",
-      ink: "#292929",
-      accent: "#ff812e",
-      items: [
-        { image: "/work/naturale-dryfruits.webp", title: "Dry Fruits Boost Health & Mind", text: "Premium dry fruits, selected for everyday health and vitality." },
-        { image: "/work/naturale-spices.webp", title: "Authentic Flavours, Naturally", text: "Whole and blended spices for your kitchen." },
-        { image: "/work/naturale-cereals.webp", title: "Healthy Choices, Delivered", text: "Cereals, golden millets, quinoa and superfoods." },
-      ],
-    },
-  },
 ];

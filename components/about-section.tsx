@@ -12,6 +12,13 @@ const highlights = [
   "End-to-End Growth Support",
 ];
 
+const numbers = [
+  ["500+", "Happy Clients"],
+  ["1000+", "Projects Completed"],
+  ["5+", "Years Experience"],
+  ["50+", "Team Members"],
+];
+
 export default function AboutSection() {
   return (
     <Scene
@@ -30,24 +37,14 @@ export default function AboutSection() {
               <div className="absolute -top-7 -left-3 sm:-left-7 rounded-3xl bg-white p-3 shadow-xl shadow-indigo-950/20 border border-slate-100">
                 <Image src="/images/logo.jpg" alt="Plastron Logo" width={120} height={90} className="object-contain" />
               </div>
-              <div className="mt-2.5 grid grid-cols-2 gap-3 w-full text-center">
-                <div className="rounded-[20px] bg-white border border-indigo-100 py-4 px-4">
-                  <div className="text-3xl font-extrabold text-indigo-600 font-display">
-                    500+
+              <dl className="mt-2.5 grid grid-cols-2 gap-2.5 text-center">
+                {numbers.map(([value, label]) => (
+                  <div key={label} className="rounded-[20px] bg-white border border-indigo-100 py-3.5 px-3 flex flex-col-reverse">
+                    <dt className="text-sm text-slate-600 font-medium">{label}</dt>
+                    <dd className="text-3xl font-extrabold text-indigo-600 font-display">{value}</dd>
                   </div>
-                  <div className="text-xs text-slate-600 font-medium">
-                    Brands Scaled
-                  </div>
-                </div>
-                <div className="rounded-[20px] bg-white border border-indigo-100 py-4 px-4">
-                  <div className="text-3xl font-extrabold text-slate-900 font-display">
-                    11+
-                  </div>
-                  <div className="text-xs text-slate-600 font-medium">
-                    Core Services
-                  </div>
-                </div>
-              </div>
+                ))}
+              </dl>
             </div>
           </div>
 

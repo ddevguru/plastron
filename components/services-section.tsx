@@ -218,6 +218,14 @@ export default function ServicesSection({ images }: { images: Record<string, str
   const [activeCategory, setActiveCategory] = useState<ServiceCategory>("All");
   const [hoveredSlug, setHoveredSlug] = useState<string | null>(null);
   const filtered = useRef(false);
+  const [near, setNear] = useState(false);
+
+  // Cards waiting behind the active one are not "in view" yet, so load all pictures one screen early.
+  useEffect(() => {
+    const io = new IntersectionObserver(([entry]) => entry.isIntersecting && setNear(true), { rootMargin: "150% 0px" });
+    io.observe(document.getElementById("services")!);
+    return () => io.disconnect();
+  }, []);
 
   const visibleServices =
     activeCategory === "All"
@@ -311,7 +319,7 @@ export default function ServicesSection({ images }: { images: Record<string, str
                   srcSet={`${small(images[service.slug])} 1100w, ${images[service.slug]} 2400w`}
                   sizes="(max-width: 1024px) 86vw, 40vw"
                   alt=""
-                  loading="lazy"
+                  loading={near ? "eager" : "lazy"}
                   className="absolute inset-0 w-full h-full object-cover"
                 />
               </div>
@@ -353,7 +361,7 @@ export default function ServicesSection({ images }: { images: Record<string, str
                   data-copy
                   className="mx-3 mt-5 pt-3.5 pb-1 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-slate-500 cine:mx-0 cine:border-white/20 cine:text-white cine:max-lg:mt-4"
                 >
-                  <span>Case Studies &amp; Work</span>
+                  <span>See how we work</span>
                   <span className="inline-flex items-center gap-1.5">
                     Explore Portfolio
                     <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />

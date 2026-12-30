@@ -27,9 +27,12 @@ const build: SceneBuild = ({ tl, one, all, length }) => {
 
 export default function ServiceDetailGallery({
   images,
+  labels = shotLabels,
   children,
 }: {
   images: string[];
+  /** One caption per picture. */
+  labels?: string[];
   /** Section heading, shown above the frames. */
   children: ReactNode;
 }) {
@@ -93,7 +96,7 @@ export default function ServiceDetailGallery({
                     Shot {String(idx + 1).padStart(2, "0")}
                   </span>
                   <p className="text-sm sm:text-base font-bold cine:text-2xl cine:lg:text-5xl">
-                    {shotLabels[idx] || `Showcase Frame ${idx + 1}`}
+                    {labels[idx] || `Showcase Frame ${idx + 1}`}
                   </p>
                 </div>
                 <span className="text-xs font-medium text-slate-300 cine:max-lg:hidden">

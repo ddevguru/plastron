@@ -2,24 +2,20 @@ import { servicePhotos, small } from "@/lib/photo";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CheckCircle2,
-  Clock,
-  Star,
-  Sparkles,
-} from "lucide-react";
+import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import Navbar from "@/components/navbar";
 import Footer from "@/components/footer";
 import ScrollToTop from "@/components/scroll-to-top";
-import { ExpandHero } from "@/components/scenes/expand-hero";
-import { FilmStrip } from "@/components/scenes/film-strip";
+import { FilmPlayer } from "@/components/film/film-player";
 import { LiveSite } from "@/components/scenes/live-site";
 import { AppStories } from "@/components/scenes/app-stories";
 import { CtaScene } from "@/components/scenes/cta-scene";
 import { Scene } from "@/components/motion/scene";
 import ServicePortfolio from "@/components/service-portfolio";
+import { BrandShoots } from "@/components/brand-shoots";
+import { ShootGallery } from "@/components/shoot-gallery";
+import { serviceFilm } from "@/lib/films";
+import { productCount, sampler, shootBrands } from "@/lib/shoots";
 import { servicesData, allServicesList } from "@/lib/services-data";
 
 export function generateStaticParams() {
@@ -48,101 +44,79 @@ export default async function ServicePage({
     <>
       <Navbar />
       <main className="flex-grow">
-        <ExpandHero
-          image={service.heroImage}
-          title={service.title}
-          overlay={
-            <>
-                      <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/55 backdrop-blur-md border border-white/15 text-xs font-semibold text-white">
-                        <Star className="w-3.5 h-3.5 text-amber-400 fill-amber-400" />
-                        <span>4.9/5 Studio Rating</span>
-                      </div>
-                      <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-indigo-600/90 text-white">
-                        {service.items.length} Projects
-                      </span>
-            </>
-          }
-        >
-          <div>
-            <div data-intro>
-            <Link
-              href="/#services"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-300 hover:text-white mb-8 transition"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              <span>All Services</span>
-            </Link>
-            </div>
-          </div>
-          <div>
-            <div data-intro>
-                <span className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-white/10 border border-white/15 text-indigo-200 text-xs font-bold uppercase tracking-widest mb-5">
-                  <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                  <span>{service.category}</span>
-                </span>
-            </div>
-          </div>
-          <div>
-            <div data-intro>
-                <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white mb-5 leading-tight">
-                  {service.title}
-                </h1>
-            </div>
-          </div>
-          <div>
-            <div data-intro>
-                <p className="text-lg sm:text-xl text-slate-300 mb-8 max-w-2xl leading-relaxed">
-                  {service.tagline}
-                </p>
-            </div>
-          </div>
-          <div>
-            <div data-intro>
-                <div className="flex flex-wrap gap-3 mb-9">
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.07] border border-white/10 text-xs sm:text-sm font-medium text-slate-200">
-                    <Clock className="w-4 h-4 text-amber-400" />
-                    Turnaround: {service.turnaround}
-                  </span>
-                  <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.07] border border-white/10 text-xs sm:text-sm font-medium text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                    Amazon &amp; Flipkart Ready
-                  </span>
-                </div>
-            </div>
-          </div>
-          <div>
-            <div data-intro>
-                <div className="flex flex-wrap gap-4">
-                  <Link href="/#contact" className="btn">
-                    <span>Book This Service</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </Link>
-                  <a
-                    href="#portfolio"
-                    className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-base transition"
-                  >
-                    <span>Browse Showcase</span>
-                  </a>
-                </div>
-            </div>
-          </div>
-        </ExpandHero>
+        {/* What we do and how we work, as a film */}
+        <Scene hold className="bg-[#05061a]">
+          <FilmPlayer
+            shots={serviceFilm(service)}
+            heading={
+              <>
+                <Link
+                  href="/#services"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 hover:text-white mb-2 transition"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>All Services</span>
+                </Link>
+                <h1 className="text-xl lg:text-3xl font-extrabold line-clamp-1 lg:line-clamp-none">{service.title}</h1>
+              </>
+            }
+            actions={
+              <>
+                <a href="#portfolio" className="btn">
+                  <span>{service.items.some((item) => item.project) ? "See Our Projects" : "See Sample Products"}</span>
+                  <ArrowDown className="w-4 h-4" />
+                </a>
+                <Link
+                  href="/#contact"
+                  className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition-colors"
+                >
+                  Book This Service
+                </Link>
+              </>
+            }
+          />
+        </Scene>
 
-        {/* Deliverables, one full-screen picture each */}
-        <FilmStrip
-          enter="circle"
-          slides={service.deliverables.map((del, i) => ({
-            image: photos.deliverables[i % photos.deliverables.length],
-            title: del.title,
-            desc: del.desc,
-          }))}
-        />
-
-        {service.slug === "web-development" && <LiveSite />}
-        {service.slug === "app-development" && <AppStories />}
-
-        {/* Products & Portfolio Showcase */}
         <ServicePortfolio service={service} />
+
+        {/* Real client shoots */}
+        {service.slug === "product-photography" && (
+          <Scene id="shoots" enter="split" hold className="bg-slate-50 pt-28 pb-24 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto">
+              <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mb-4">Model &amp; Product Shoots</h2>
+              <p className="text-slate-600 text-base sm:text-lg leading-relaxed mb-8 max-w-2xl">
+                Three brands, {shootBrands.reduce((sum, b) => sum + productCount(b.slug), 0)} products. Pick a brand, then click any product.
+              </p>
+              <ShootGallery
+                brands={shootBrands.map((b) => ({ ...b, total: productCount(b.slug), rows: sampler(b.slug, 12) }))}
+              />
+            </div>
+          </Scene>
+        )}
+        {service.slug === "product-videography" && <BrandShoots enter="split" />}
+
+        {/* What the client receives */}
+        <Scene enter="rise" hold className="bg-[#0c0e33] text-white py-24 px-4 sm:px-6 lg:px-8 flex items-center">
+          <div className="w-full max-w-7xl mx-auto">
+            <h2 className="text-3xl md:text-5xl font-extrabold mb-10">What You Get</h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+              {service.deliverables.map((del, i) => (
+                <article key={del.title} className="panel p-2.5 flex flex-col">
+                  <div className="mat-in aspect-[4/3]">
+                    <img src={small(photos.deliverables[i])} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+                  </div>
+                  <div className="px-3 pt-5 pb-4">
+                    <h3 className="text-lg font-bold mb-2">{del.title}</h3>
+                    <p className="text-sm text-slate-300 leading-relaxed">{del.desc}</p>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </div>
+        </Scene>
+
+        {service.slug === "web-development" && <LiveSite enter="frame" hold />}
+        {service.slug === "app-development" && <AppStories enter="circle" hold />}
 
         {/* On to the next service */}
         <Scene hold className="bg-slate-50 py-28 px-4 sm:px-6 lg:px-8 flex items-center">

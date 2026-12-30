@@ -4,11 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import {
+  ArrowDown,
   ArrowLeft,
   ArrowRight,
   Award,
   CheckCircle2,
   Clock,
+  ExternalLink,
   Layers,
   TrendingUp,
 } from "lucide-react";
@@ -17,11 +19,11 @@ import Footer from "@/components/footer";
 import ScrollToTop from "@/components/scroll-to-top";
 import { Scene } from "@/components/motion/scene";
 import { CtaScene } from "@/components/scenes/cta-scene";
-import ServiceDetailHero from "@/components/service-detail-hero";
+import { FilmPlayer } from "@/components/film/film-player";
 import ServiceDetailFeatures from "@/components/service-detail-features";
-import ServiceDetailProcess from "@/components/service-detail-process";
 import ServiceDetailBenefits from "@/components/service-detail-benefits";
 import ServiceDetailGallery from "@/components/service-detail-gallery";
+import { projectFilm } from "@/lib/films";
 import { servicesData } from "@/lib/services-data";
 
 export function generateStaticParams() {
@@ -121,21 +123,74 @@ export default async function ServiceDetailPage({
     <>
       <Navbar />
       <main className="flex-grow">
-        <ServiceDetailHero
-          title={item.title}
-          description={item.description}
-          image={item.image}
-          serviceTitle={service.title}
-          serviceSlug={service.slug}
-          sku={item.sku}
-          categoryTag={item.categoryTag}
-          metric={item.metric}
-          turnaround={item.turnaround}
-          specs={item.specs}
-        />
+        {/* How this product was made, as a film */}
+        <Scene hold className="bg-[#05061a]">
+          <FilmPlayer
+            shots={projectFilm(service, item)}
+            heading={
+              <>
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-indigo-200 hover:text-white mb-2 transition"
+                >
+                  <ArrowLeft className="w-4 h-4" />
+                  <span>Back to {service.title}</span>
+                </Link>
+                <h1 className="text-xl lg:text-3xl font-extrabold line-clamp-1">{item.title}</h1>
+                <p className="mt-1 text-sm font-semibold text-amber-300">{item.project ? "The full walkthrough" : "How we made it"}</p>
+              </>
+            }
+            actions={
+              <>
+                <a href="#highlights" className="btn">
+                  <span>{item.project ? "Project Details" : "Product Details"}</span>
+                  <ArrowDown className="w-4 h-4" />
+                </a>
+                {item.project ? (
+                  <a
+                    href={item.project.link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition-colors"
+                  >
+                    {item.project.link.label}
+                    <ExternalLink className="w-4 h-4" />
+                  </a>
+                ) : (
+                  <Link
+                    href="/#contact"
+                    className="inline-flex items-center px-6 py-3 rounded-full bg-white/10 hover:bg-white/20 border border-white/25 font-semibold transition-colors"
+                  >
+                    Request Similar Work
+                  </Link>
+                )}
+              </>
+            }
+          />
+        </Scene>
 
-        {/* Quick-Facts Strip */}
+        {/* Product details */}
         <Scene id="highlights" enter="frame" hold className="bg-white pt-28 pb-24">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center mb-14">
+            <div className="mat-light">
+              <div className="mat-in aspect-[4/3]">
+                <Image src={small(item.image)} alt={item.title} fill className="object-cover" sizes="(max-width: 1024px) 100vw, 50vw" />
+              </div>
+            </div>
+            <div>
+              <p className="text-sm font-bold uppercase tracking-widest text-indigo-600 mb-3">{item.project ? "Project Details" : "Product Details"}</p>
+              <h2 className="text-3xl lg:text-5xl font-extrabold text-slate-900 leading-tight mb-5">{item.title}</h2>
+              <p className="text-base lg:text-lg text-slate-600 leading-relaxed mb-6">{item.description}</p>
+              <ul className="flex flex-wrap gap-2.5">
+                {[item.sku, ...item.specs].map((spec) => (
+                  <li key={spec} className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-50 border border-indigo-100 text-sm font-semibold text-slate-700">
+                    <CheckCircle2 className="w-4 h-4 text-indigo-600" />
+                    {spec}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
             <div data-depth="rise" className="panel-light p-5 flex items-start gap-3.5">
               <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center shrink-0">
@@ -171,7 +226,7 @@ export default async function ServiceDetailPage({
               </div>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Target Outcome
+                  {item.project ? "In Short" : "Target Outcome"}
                 </p>
                 <p className="text-sm font-bold text-emerald-700 mt-0.5">
                   {item.metric}
@@ -185,10 +240,10 @@ export default async function ServiceDetailPage({
               </div>
               <div>
                 <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-                  Delivery Window
+                  {item.project ? "Where To See It" : "Delivery Window"}
                 </p>
                 <p className="text-sm font-bold text-slate-900 mt-0.5">
-                  {item.turnaround}
+                  {item.project ? item.sku : item.turnaround}
                 </p>
               </div>
             </div>
@@ -200,12 +255,12 @@ export default async function ServiceDetailPage({
           />
         </Scene>
 
-        <ServiceDetailProcess />
-
         <ServiceDetailBenefits />
 
         {/* Project Gallery & Strategic Impact */}
-        <ServiceDetailGallery images={projectPhotos(item.id).gallery}>
+        <ServiceDetailGallery images={projectPhotos(item.id).gallery}
+          labels={item.project?.scenes.slice(1, 4).map(([, title]) => title)}
+        >
               <span className="inline-block px-4 py-1.5 bg-indigo-50 border border-indigo-100 text-indigo-600 cine:bg-white/10 cine:border-white/15 cine:text-indigo-200 rounded-full text-xs font-bold uppercase tracking-widest mb-4">
                 Project Showcase
               </span>
@@ -216,13 +271,13 @@ export default async function ServiceDetailPage({
               </h2>
               <p className="text-slate-600 cine:text-slate-200 text-base sm:text-lg max-w-3xl">
                 Explore the complete visual journey of our {serviceTitleLower}{" "}
-                project. Click any frame below to inspect full-resolution studio details.
+                project. Click any frame below to see it in full size.
               </p>
         </ServiceDetailGallery>
 
         <Scene enter="rise" hold className="bg-gradient-to-b from-slate-50 to-white pt-28 pb-20 flex items-center">
           <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div data-depth="rise" className="panel-light p-8 md:p-11">
+            {!item.project && <div data-depth="rise" className="panel-light p-8 md:p-11">
               <h3 className="text-2xl font-extrabold text-slate-900 mb-6">
                 Why This Project Matters
               </h3>
@@ -250,7 +305,7 @@ export default async function ServiceDetailPage({
                   </div>
                 </div>
               </div>
-            </div>
+            </div>}
 
             {/* Previous / Next Navigation */}
             <div className="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">

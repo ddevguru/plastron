@@ -96,7 +96,8 @@ export default function MotionProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     const onPop = () => {
-      wentBack.current = true;
+      // A #link on the same page fires popstate too, but is not a way back.
+      wentBack.current = normalisePath(window.location.pathname) !== normalisePath(prevPath.current ?? "");
     };
     window.addEventListener("popstate", onPop);
     return () => window.removeEventListener("popstate", onPop);

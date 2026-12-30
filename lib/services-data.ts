@@ -1,3 +1,5 @@
+import { appProjects, designProjects, webProjects, type RealProject } from "@/lib/projects";
+
 export interface ServiceItemDetail {
   id: string;
   sku: string;
@@ -11,6 +13,8 @@ export interface ServiceItemDetail {
   details: string[];
   challenge: string;
   solution: string;
+  /** Real websites and apps: how they are shown and where to open them. */
+  project?: RealProject;
 }
 
 export interface ServiceDefinition {
@@ -1026,113 +1030,7 @@ export const servicesData: Record<string, ServiceDefinition> = {
         desc: "Clickable Figma prototypes complete with micro-interaction timing specs.",
       },
     ],
-    items: [
-      {
-        id: "omnichannel-checkout-figma",
-        sku: "UIX-801",
-        title: "LuxCart Modular D2C Design System",
-        categoryTag: "Design System",
-        description:
-          "Unified 64-component Shopify Figma library spanning mega-menus, quick-add cards, slide-out carts, and editorial PDPs.",
-        image: "/photos/ui-ux-showcase.webp",
-        specs: ["64 Figma Components", "Auto-Layout 5.0", "WCAG AA Verified"],
-        metric: "+34% Mobile CVR",
-        turnaround: "7 Days",
-        details: [
-          "Standardized button states, badge chips, and card aspect ratios across light/dark surfaces.",
-          "Eliminated full-page cart redirects via an instant slide-over reward drawer.",
-          "Reduced engineering UI QA cycles by handing off tokenized JSON CSS variables.",
-        ],
-        challenge:
-          "Patchwork Shopify apps injected conflicting buttons and mismatched fonts, shattering buyer trust mid-checkout.",
-        solution:
-          "Replaced disconnected widgets with a unified, thumb-reachable Figma component library.",
-      },
-      {
-        id: "tablet-stylus-configurator-ui",
-        sku: "UIX-802",
-        title: "ProSlate Tablet & Stylus Bundle Configurator UI",
-        categoryTag: "Guided Hardware UX",
-        description:
-          "Step-by-step hardware builder guiding creators through storage capacity, nano-matte glass, and magnetic stylus pairings.",
-        image: "/photos/tablet-stylus.webp",
-        specs: ["3-Step Spec Wizard", "Live Price Ledger", "Spec Tooltips"],
-        metric: "+41% Bundle Attach",
-        turnaround: "5 Days",
-        details: [
-          "Designed sticky summary bars showing compatibility guarantees as specs update live.",
-          "Built visual storage comparators translating '256GB vs 1TB' into real illustration project capacity.",
-          "Raised magnetic keyboard & spare nib attach rates inside step 3 without modal clutter.",
-        ],
-        challenge:
-          "Shoppers abandoned complex spec dropdowns due to uncertainty over stylus generation compatibility.",
-        solution:
-          "Auto-filtered compatible accessories inside a guided 3-tap configurator drawer.",
-      },
-      {
-        id: "smartwatch-strap-picker-ux",
-        sku: "UIX-803",
-        title: "PulseOS Interactive Watch & Band Builder UX",
-        categoryTag: "Wearable E-commerce UX",
-        description:
-          "Tap-to-swap bezel and fluoroelastomer/leather strap studio tuned for instant one-handed mobile browsing.",
-        image: "/photos/smartwatch-band.webp",
-        specs: ["Bottom Thumb Bar", "Instant Swatch Swap", "Case Size Toggle"],
-        metric: "-28% Cart Abandon",
-        turnaround: "5 Days",
-        details: [
-          "Positioned case size (41mm vs 45mm) and band material tabs right above the mobile thumb zone.",
-          "Previewed wrist-scale measurements side by side for petite and wide wrists.",
-          "Supported 1-click gift engraving previews inline above the Add to Bag CTA.",
-        ],
-        challenge:
-          "Standard horizontal variant pills push mobile users to scroll endlessly to compare case colors against straps.",
-        solution:
-          "Locked a pinned top watch canvas over a compact horizontal strap carousel.",
-      },
-      {
-        id: "yoga-membership-booking-ui",
-        sku: "UIX-804",
-        title: "Sattva Movement Kit & Class Flow Redesign",
-        categoryTag: "Wellness & Lifestyle UX",
-        description:
-          "Calm editorial storefront uniting cork mat bundles with instructor-led onboarding playlists and trial pass signups.",
-        image: "/photos/p/yoga-membership-booking-ui.webp",
-        specs: ["Editorial Grid", "Tiered Mat Finder", "Soft Motion Specs"],
-        metric: "+53% Starter Packs",
-        turnaround: "6 Days",
-        details: [
-          "Built a 4-question floor-surface and practice-intensity finder recommending ideal mat grip thickness.",
-          "Blended serene editorial typography with clean sticky Add-to-Bag controls.",
-          "Paired starter kits seamlessly with zero-friction digital video pass redemption.",
-        ],
-        challenge:
-          "Beginners struggled to choose between 3mm travel, 5mm studio, and grip cork mats using generic spec lists.",
-        solution:
-          "Introduced an intuitive practice-quiz card leading directly to a pre-bundled kit.",
-      },
-      {
-        id: "botanical-serum-quiz-funnel",
-        sku: "UIX-805",
-        title: "FloraLab Personal Regimen Quiz & Cart Drawer",
-        categoryTag: "Skincare Funnel UX",
-        description:
-          "High-converting 45-second skin diagnostic quiz outputting AM/PM routine tiers with subscribe-and-save toggles.",
-        image: "/photos/p/botanical-serum-quiz-funnel.webp",
-        specs: ["60-Sec Skin Quiz", "Routine Tier Cards", "Sub Save Toggle"],
-        metric: "+62% Quiz CVR",
-        turnaround: "5 Days",
-        details: [
-          "Designed progress-bar quiz micro-interactions celebrating skin concern clarity without fatigue.",
-          "Presented a 3-product routine card alongside a single-click 'Add Full Routine (Save 20%)' CTA.",
-          "Clarified 30-day vs 60-day auto-delivery cadence clearly to build subscription trust.",
-        ],
-        challenge:
-          "Long 18-step skincare quizzes caused 65% drop-off before email capture or product reveal.",
-        solution:
-          "Trimmed questions down to 5 high-signal visual taps delivering an instant custom routine card.",
-      },
-    ],
+    items: designProjects,
   },
 
   "quick-commerce": {
@@ -1298,113 +1196,7 @@ export const servicesData: Record<string, ServiceDefinition> = {
         desc: "Automated Playwright regression checks, uptime alerting, and weekly feature sprints.",
       },
     ],
-    items: [
-      {
-        id: "headless-shopify-architecture",
-        sku: "WEB-1001",
-        title: "Headless Shopify Hydrogen Storefront",
-        categoryTag: "Storefront Engineering",
-        description:
-          "Global edge-cached Next.js commerce frontend wired cleanly to Shopify Storefront GraphQL with instant route transitions.",
-        image: "/photos/p/headless-shopify-architecture.webp",
-        specs: ["Next.js 16 Edge", "GraphQL Storefront", "99 Lighthouse"],
-        metric: "0.8s LCP Speed",
-        turnaround: "3 Weeks",
-        details: [
-          "Replaced bloated 24-script Liquid themes with clean modular server components.",
-          "Built optimistic cart mutations eliminating full-page spinner delays on cellular data.",
-          "Integrated multi-currency edge middleware for US, UK, UAE, and IN visitors.",
-        ],
-        challenge:
-          "Heavy third-party Shopify scripts pushed Time-to-Interactive past 5.4s on mobile ad clicks.",
-        solution:
-          "Migrated frontend rendering to distributed edge nodes with native image preloading.",
-      },
-      {
-        id: "nextjs-b2b-wholesale-portal",
-        sku: "WEB-1002",
-        title: "B2B Bulk Order & Tiered Pricing Portal",
-        categoryTag: "B2B Commerce",
-        description:
-          "Gated distributor portal supporting NET-30 invoicing, MOQ matrix ordering, and CSV bulk SKU uploads.",
-        image: "/photos/p/nextjs-b2b-wholesale-portal.webp",
-        specs: ["SSO Dealer Auth", "Quick-Order Grid", "NET-30 Ledger"],
-        metric: "-65% Order Admin",
-        turnaround: "4 Weeks",
-        details: [
-          "Built keyboard-navigable matrix order sheets letting retailers fill 50-line POs in under 60 seconds.",
-          "Automated volume discount tiers, GST/VAT tax validation, and PDF pro-forma invoice downloads.",
-          "Enabled sales reps to impersonate accounts cleanly for assisted wholesale onboarding.",
-        ],
-        challenge:
-          "Wholesale buyers emailed messy spreadsheets weekly, causing manual SKU typos and slow quote approvals.",
-        solution:
-          "Launched a self-serve B2B portal synced live with ERP customer credit limits.",
-      },
-      {
-        id: "custom-erp-inventory-sync",
-        sku: "WEB-1003",
-        title: "Real-Time Warehouse & Order Webhook Engine",
-        categoryTag: "Backend Integrations",
-        description:
-          "Fault-tolerant TypeScript queue synchronizing stock counts between NetSuite, Shiprocket, and D2C channels.",
-        image: "/photos/p/custom-erp-inventory-sync.webp",
-        specs: ["Idempotent Queues", "Multi-Node Split", "99.98% Uptime"],
-        metric: "Zero Oversells",
-        turnaround: "2 Weeks",
-        details: [
-          "Eliminated flash-sale overselling by reserving stock atomically at checkout initiation.",
-          "Built automated retry dead-letter queues and Slack alerting for failed tracking pushes.",
-          "Split multi-warehouse orders transparently to the closest regional dispatch node.",
-        ],
-        challenge:
-          "Hourly cron scripts lagged during influencer drops, selling out-of-stock SKUs across 4 channels.",
-        solution:
-          "Replaced polling crons with sub-second event-driven webhook workers.",
-      },
-      {
-        id: "edge-cached-magazine-cms",
-        sku: "WEB-1004",
-        title: "Global Editorial D2C Publication & Store",
-        categoryTag: "Content + Commerce",
-        description:
-          "Shoppable Sanity CMS editorial platform weaving interactive lookbook stories directly into instant-buy side carts.",
-        image: "/photos/p/edge-cached-magazine-cms.webp",
-        specs: ["Sanity Studio v3", "Shoppable Hotspot", "ISR Revalidation"],
-        metric: "+44% Article CVR",
-        turnaround: "3 Weeks",
-        details: [
-          "Embedded live pricing, stock badges, and variant drawers directly inside magazine blocks.",
-          "Configured on-demand ISR so editorial team publishes go live globally in under 3 seconds.",
-          "Optimized JSON-LD Article and Product structured data driving rich search snippets.",
-        ],
-        challenge:
-          "Static blog posts stranded readers on disconnected WordPress subdomains with zero path to purchase.",
-        solution:
-          "Unified editorial content and commerce cart state inside one shared React router.",
-      },
-      {
-        id: "subscription-box-web-platform",
-        sku: "WEB-1005",
-        title: "Recurring Wellness Portal & Billing Flow",
-        categoryTag: "Subscription Engineering",
-        description:
-          "Self-serve member portal allowing subscribers to swap flavors, skip boxes, or add one-time upgrades frictionlessly.",
-        image: "/photos/p/subscription-box-web-platform.webp",
-        specs: ["Stripe & Razorpay", "1-Click Skip Flow", "Passwordless OTP"],
-        metric: "-31% Monthly Churn",
-        turnaround: "3 Weeks",
-        details: [
-          "Implemented passwordless magic-link login so mobile members adjust orders in two taps.",
-          "Built proactive SMS 'Swap Before Charge' windows 72 hours ahead of renewal billing.",
-          "Added 1-click impulse add-on tiles exclusively inside upcoming box previews.",
-        ],
-        challenge:
-          "Subscribers frustrated by forced login passwords simply emailed support or issued bank cancellations.",
-        solution:
-          "Deployed frictionless OTP member links paired with instant box pause/swap controls.",
-      },
-    ],
+    items: webProjects,
   },
 
   "app-development": {
@@ -1434,113 +1226,7 @@ export const servicesData: Record<string, ServiceDefinition> = {
         desc: "End-to-end review guidelines, privacy manifests, and OTA patch pipelines.",
       },
     ],
-    items: [
-      {
-        id: "ios-android-loyalty-app",
-        sku: "APP-1101",
-        title: "React Native VIP Loyalty & Drop App",
-        categoryTag: "Mobile Flagship App",
-        description:
-          "Branded iOS and Android shopping companion rewarding repeat buyers with early-access drop timers and 1-tap Wallet passes.",
-        image: "/photos/p/ios-android-loyalty-app.webp",
-        specs: ["Apple Pay / UPI", "Universal Links", "Live Drop Countdown"],
-        metric: "+66% Repeat AOV",
-        turnaround: "5 Weeks",
-        details: [
-          "Integrated Apple Wallet & Google Wallet member cards with real-time points balances.",
-          "Cut checkout to 2 taps using pre-saved shipping profiles and biometric payment sheet.",
-          "Sent segmented restock and limited drop alerts achieving 38% average open rates.",
-        ],
-        challenge:
-          "Paid acquisition costs surged while repeat web buyers only purchased when discount emails escaped spam.",
-        solution:
-          "Built a dedicated mobile flagship app turning best buyers into instant push-notified VIPs.",
-      },
-      {
-        id: "instant-tap-pos-terminal",
-        sku: "APP-1102",
-        title: "Retail Pop-Up Omnichannel POS Companion",
-        categoryTag: "Retail POS Engineering",
-        description:
-          "Offline-resilient tablet register syncing contactless card taps, store pickups, and digital SMS receipts live to online inventory.",
-        image: "/photos/p/instant-tap-pos-terminal.webp",
-        specs: ["Offline SQLite Cache", "NFC Tap-to-Pay", "Barcode Camera Scan"],
-        metric: "14s Avg Checkout",
-        turnaround: "4 Weeks",
-        details: [
-          "Queued offline pop-up transactions safely in SQLite during trade-show Wi-Fi dropouts.",
-          "Awarded omnichannel loyalty points seamlessly across web and physical pop-up registers.",
-          "Replaced thermal paper rolls with eco-friendly WhatsApp & email branded receipts.",
-        ],
-        challenge:
-          "Weekend trade-show stalls lost queues whenever congested cellular booths dropped browser checkout tabs.",
-        solution:
-          "Engineered an offline-first tablet register syncing background batches automatically upon reconnect.",
-      },
-      {
-        id: "connected-home-aroma-app",
-        sku: "APP-1103",
-        title: "BLE Smart Aroma Diffuser Control App",
-        categoryTag: "IoT Companion App",
-        description:
-          "Bluetooth Low Energy consumer mobile app scheduling scent mist intensity, LED mood hues, and oil refill reminders.",
-        image: "/photos/p/connected-home-aroma-app.webp",
-        specs: ["BLE 5.3 Pairing", "Scent Schedules", "1-Tap Refill Cart"],
-        metric: "4.8★ App Rating",
-        turnaround: "6 Weeks",
-        details: [
-          "Delivered reliable sub-2-second BLE hardware onboarding across iOS and fragmented Android chipsets.",
-          "Estimated remaining bottle oil volume by tracking cumulative mist duration hours.",
-          "Linked low-oil notifications straight to one-tap fragrance cartridge reorders.",
-        ],
-        challenge:
-          "Hardware diffuser brands often receive 2-star reviews caused purely by clunky third-party OEM control apps.",
-        solution:
-          "Built a calm, responsive native-feel control app turning device owners into automated refill subscribers.",
-      },
-      {
-        id: "connected-fitness-tracker-app",
-        sku: "APP-1104",
-        title: "Strength & Kettlebell Workout Telemetry App",
-        categoryTag: "Connected Fitness",
-        description:
-          "Offline-ready training log, rest-interval timer, and guided equipment program player built for home gym brands.",
-        image: "/photos/p/connected-fitness-tracker-app.webp",
-        specs: ["Haptic Rest Timer", "Apple HealthKit", "Offline Video Cache"],
-        metric: "4.2x Weekly Active",
-        turnaround: "5 Weeks",
-        details: [
-          "Streamed adaptive HLS coaching loops synced cleanly with background haptics and voice cues.",
-          "Integrated Apple HealthKit and Health Connect session exports with user permission.",
-          "Unlocked guided program milestones automatically via equipment QR serial verification.",
-        ],
-        challenge:
-          "Home fitness hardware sees declining accessories spend once buyers run out of structured training routines.",
-        solution:
-          "Paired physical kettlebell purchases with progressive unlockable programming inside a sleek mobile companion.",
-      },
-      {
-        id: "field-merchandising-tablet-app",
-        sku: "APP-1105",
-        title: "Cross-Platform Store Audit & Scan App",
-        categoryTag: "Enterprise Field App",
-        description:
-          "Field merchandising utility enabling regional retail reps to capture shelf photos, scan damaged stock, and submit instant POs.",
-        image: "/photos/p/field-merchandising-tablet-app.webp",
-        specs: ["Camera OCR Scan", "Geo-Tagged Audits", "Offline Sync Queue"],
-        metric: "3x Faster Audits",
-        turnaround: "4 Weeks",
-        details: [
-          "Auto-read batch numbers and shelf pricing tags using on-device ML Vision barcode scanning.",
-          "Compressed and stamped audit photos with GPS pin and timestamp before background upload.",
-          "Generated instant regional out-of-stock heatmaps for supply-chain planners.",
-        ],
-        challenge:
-          "Field auditors juggled WhatsApp photo threads and spreadsheets to report retail shelf stockouts daily.",
-        solution:
-          "Consolidated camera capture, barcode scanning, and emergency restock drafts inside one offline-first app.",
-      },
-    ],
+    items: appProjects,
   },
 };
 
